@@ -15,11 +15,17 @@
     body {
       background-color: #0d1117;
       color: #e6edf3;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+    }
+
+    /* Launcher Screen */
+    #launcherScreen {
+      flex: 1;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
       padding: 20px;
     }
 
@@ -62,7 +68,7 @@
     .launch-box {
       display: flex;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     input[type="text"] {
@@ -96,6 +102,27 @@
       background: #2ea043;
     }
 
+    .presets {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .preset-btn {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .preset-btn:hover {
+      background: #30363d;
+    }
+
     .status {
       font-size: 13px;
       color: #8b949e;
@@ -106,47 +133,197 @@
       display: flex;
       justify-content: space-around;
       border-top: 1px solid #30363d;
-      margin-top: 28px;
+      margin-top: 24px;
       padding-top: 20px;
       font-size: 13px;
       color: #8b949e;
+    }
+
+    /* Active Browser Session Screen */
+    #sessionScreen {
+      display: none;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: 10px 16px;
+    }
+
+    .session-pill {
+      background: rgba(35, 134, 54, 0.2);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toolbar input {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .btn-secondary {
+      background: #21262d;
+      border: 1px solid #30363d;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .btn-secondary:hover {
+      background: #30363d;
+    }
+
+    .btn-wipe {
+      background: #da3633;
+      padding: 8px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .btn-wipe:hover {
+      background: #f85149;
+    }
+
+    .notice-bar {
+      background: #1f242c;
+      color: #8b949e;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notice-bar a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <span class="badge">Zero Local Footprint</span>
-    <h1>FreshTab</h1>
-    <p>Spin up an isolated, disposable browser session directly inside your current tab. Close it when you're done—nothing stays behind.</p>
+  <!-- Home / Launcher View -->
+  <div id="launcherScreen">
+    <div class="container">
+      <span class="badge">Zero Local Footprint</span>
+      <h1>FreshTab</h1>
+      <p>Spin up an isolated, disposable browser session directly inside your current tab. Close it when you're done—nothing stays behind.</p>
 
-    <div class="launch-box">
-      <input type="text" id="urlInput" placeholder="Enter a URL (e.g., https://example.com)" />
-      <button onclick="launchSession()">Launch Tab</button>
-    </div>
+      <div class="launch-box">
+        <input type="text" id="urlInput" placeholder="Enter a URL (e.g., https://example.com)" onkeydown="if(event.key==='Enter') launchSession()" />
+        <button onclick="launchSession()">Launch Tab</button>
+      </div>
 
-    <div class="status" id="statusText">Ready to initialize session.</div>
+      <div class="presets">
+        <button class="preset-btn" onclick="quickLaunch('https://example.com')">Example.com</button>
+        <button class="preset-btn" onclick="quickLaunch('https://en.m.wikipedia.org')">Wikipedia</button>
+        <button class="preset-btn" onclick="quickLaunch('https://lite.duckduckgo.com/lite/')">DuckDuckGo Lite</button>
+      </div>
 
-    <div class="features">
-      <span>🛡️ Sandbox Isolated</span>
-      <span>🔥 Auto-Wiped</span>
-      <span>⚡ Cloud Powered</span>
+      <div class="status" id="statusText">Ready to initialize session.</div>
+
+      <div class="features">
+        <span>🛡️ Sandbox Isolated</span>
+        <span>🔥 Auto-Wiped</span>
+        <span>⚡ Zero Install</span>
+      </div>
     </div>
   </div>
 
-  <script>
-    function launchSession() {
-      const url = document.getElementById('urlInput').value.trim();
-      const status = document.getElementById('statusText');
+  <!-- Active Disposable Session View -->
+  <div id="sessionScreen">
+    <div class="toolbar">
+      <span class="session-pill">● Sandboxed Session</span>
+      <input type="text" id="activeUrlInput" onkeydown="if(event.key==='Enter') navigateActive()" />
+      <button class="btn-secondary" onclick="navigateActive()">Go</button>
+      <button class="btn-wipe" onclick="wipeSession()">🔥 Wipe & Close</button>
+    </div>
+    <div class="notice-bar">
+      <span>Cookies & local storage are blocked inside this sandbox frame. Note: Sites like Google/YouTube block embedding via X-Frame-Options.</span>
+      <a id="fallbackLink" href="#" target="_blank" rel="noopener noreferrer">Open externally ↗</a>
+    </div>
+    <iframe id="sandboxFrame" sandbox="allow-scripts allow-forms allow-popups"></iframe>
+  </div>
 
-      if (!url) {
+  <script>
+    function cleanUrl(raw) {
+      let url = raw.trim();
+      if (!url) return '';
+
+      // Strip accidental Markdown link formatting like https://site.com](https://site.com
+      if (url.includes('](')) {
+        url = url.split('](')[0];
+      }
+      url = url.replace(/^\[|\]$/g, '').trim();
+
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+      return url;
+    }
+
+    function quickLaunch(url) {
+      document.getElementById('urlInput').value = url;
+      launchSession();
+    }
+
+    function launchSession() {
+      const raw = document.getElementById('urlInput').value;
+      const status = document.getElementById('statusText');
+      const cleaned = cleanUrl(raw);
+
+      if (!cleaned) {
         status.style.color = '#f85149';
-        status.textContent = 'Please enter a URL first.';
+        status.textContent = 'Please enter a valid URL first.';
         return;
       }
 
-      status.style.color = '#58a6ff';
-      status.textContent = `Initializing disposable session for ${url}... (Backend engine not yet connected)`;
+      document.getElementById('launcherScreen').style.display = 'none';
+      document.getElementById('sessionScreen').style.display = 'flex';
+      loadInFrame(cleaned);
+    }
+
+    function navigateActive() {
+      const raw = document.getElementById('activeUrlInput').value;
+      const cleaned = cleanUrl(raw);
+      if (cleaned) loadInFrame(cleaned);
+    }
+
+    function loadInFrame(url) {
+      document.getElementById('activeUrlInput').value = url;
+      document.getElementById('fallbackLink').href = url;
+      document.getElementById('sandboxFrame').src = url;
+    }
+
+    function wipeSession() {
+      const frame = document.getElementById('sandboxFrame');
+      frame.src = 'about:blank';
+      document.getElementById('urlInput').value = '';
+      document.getElementById('activeUrlInput').value = '';
+      document.getElementById('sessionScreen').style.display = 'none';
+      document.getElementById('launcherScreen').style.display = 'flex';
+
+      const status = document.getElementById('statusText');
+      status.style.color = '#3fb950';
+      status.textContent = 'Previous session wiped. Ready for a fresh tab.';
     }
   </script>
 
