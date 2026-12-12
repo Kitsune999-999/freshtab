@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshTab — Disposable Browser</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 540px;
+      width: 100%;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 139, 253, 0.15);
+      color: #58a6ff;
+      border: 1px solid rgba(56, 139, 253, 0.4);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      color: #8b949e;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .launch-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #e6edf3;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #58a6ff;
+    }
+
+    button {
+      background: #238636;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #2ea043;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #8b949e;
+      min-height: 20px;
+    }
+
+    .features {
+      display: flex;
+      justify-content: space-around;
+      border-top: 1px solid #30363d;
+      margin-top: 28px;
+      padding-top: 20px;
+      font-size: 13px;
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="badge">Zero Local Footprint</span>
+    <h1>FreshTab</h1>
+    <p>Spin up an isolated, disposable browser session directly inside your current tab. Close it when you're done—nothing stays behind.</p>
+
+    <div class="launch-box">
+      <input type="text" id="urlInput" placeholder="Enter a URL (e.g., https://example.com)" />
+      <button onclick="launchSession()">Launch Tab</button>
+    </div>
+
+    <div class="status" id="statusText">Ready to initialize session.</div>
+
+    <div class="features">
+      <span>🛡️ Sandbox Isolated</span>
+      <span>🔥 Auto-Wiped</span>
+      <span>⚡ Cloud Powered</span>
+    </div>
+  </div>
+
+  <script>
+    function launchSession() {
+      const url = document.getElementById('urlInput').value.trim();
+      const status = document.getElementById('statusText');
+
+      if (!url) {
+        status.style.color = '#f85149';
+        status.textContent = 'Please enter a URL first.';
+        return;
+      }
+
+      status.style.color = '#58a6ff';
+      status.textContent = `Initializing disposable session for ${url}... (Backend engine not yet connected)`;
+    }
+  </script>
+
+</body>
+</html>
